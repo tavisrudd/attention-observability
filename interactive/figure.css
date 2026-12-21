@@ -1,11 +1,4 @@
-.book .plate-guide #guideTitle,body:not(.book) .plate-guide #text h3{display:none}
-.plate-guide .chapters{gap:.45em 1.45em;flex-wrap:wrap}
-.plate-guide #text h3{margin:.55em 0}
-.plate-guide #text p{margin:.7em 0}
-.plate-guide #model svg{max-width:26rem;margin:.35em auto}
+.plate-guide #model svg.drawing{max-width:min(100%,26rem,464px);margin:.35em auto}
 .plate-guide #choices label.track{display:grid;width:100%;grid-template-columns:7.3em minmax(0,1fr) 3em;align-items:center;gap:.6em}
 .plate-guide #choices input{width:100%;margin:0}
 .plate-guide #choices output{font:inherit;color:var(--blue);text-align:right}
-.plate-guide #caption{margin:.4em 0}
-.plate-guide #choices:empty,.plate-guide #caption:empty{display:none}
-.plate-guide .more{flex-wrap:wrap}
