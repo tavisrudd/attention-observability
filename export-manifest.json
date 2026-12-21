@@ -1,5 +1,5 @@
 {
-  "content_sha256": "7332b173ee3fd533fb46993e7fbcc5a2e529437e05b1466031c819a938b208e5",
+  "content_sha256": "fb543800f3b7b6916b392fa0435ec3e0be6775cbd3a3c8d292020ce0119d6476",
   "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "f38aeb00674634372bb48049d075d41927c54dc99f1ac5d69d04954bed555ac8",
+      "sha256": "f4979dedb0993720a344bba9a64cdc97e285d4979e3bfe4976413e36bb653324",
       "source_blob": null
     },
     {
@@ -110,13 +110,22 @@
       "source_blob": "66b136bd4ee5bbe2e5a71bcc12381ce61eb18385"
     },
     {
-      "bytes": 5357,
+      "bytes": 674,
+      "mode": "100644",
+      "path": "interactive/figure.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "258ab96963403c13c267cac2ab57f5234963b24efcb2945aa1ef21c56ae29542",
+      "source_blob": "0f4351b742d5253e7932757b2e77c3d8dad610fb"
+    },
+    {
+      "bytes": 5520,
       "mode": "100644",
       "path": "interactive/figure.js",
       "rewrites": [],
       "role": "support",
-      "sha256": "b4f2a387ec7f27defdb08c9ba7cc3c35eb09ade1097149a1b2682d3f35bcd9a6",
-      "source_blob": "8f2795474e11460f4a56087270c43b95a88415df"
+      "sha256": "f441777b6d785e7a0b7ceeb4daf0c82c7d82f34335839e36f0c860a43269eefe",
+      "source_blob": "3120ba5b561644893025d7bc5124192970d3e060"
     },
     {
       "bytes": 247635,

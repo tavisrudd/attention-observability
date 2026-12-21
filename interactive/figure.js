@@ -14,7 +14,7 @@ function createPlateControls($, element) {
   function draw() {
     controls.forEach(([input, output], i) => {
       input.value = state[i];
-      output.textContent = settings[i][0] + ' = ' + settings[i][4](state[i]);
+      output.textContent = settings[i][4](state[i]);
       input.setAttribute('aria-valuetext', output.textContent);
     });
     const [x, U, radius] = state;
@@ -87,25 +87,27 @@ function createPlateControls($, element) {
 
   function show(scene) {
     if (scene !== 'energy') return;
+    $('model').closest('figure').classList.add('figure-body');
+    $('choices').classList.add('figure-controls');
+    $('caption').classList.add('figure-result');
     $('kind').textContent = 'm = 4096 · s = 2 · η = 1/128';
     svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 464 334');
     svg.setAttribute('role','img');
     svg.setAttribute('class','drawing');
-    svg.style.width='min(100%, 464px)';
-    svg.style.fontSize='var(--svg)';
     $('model').replaceChildren(svg);
     controls = settings.map(([,name,,max],i) => {
-      const input=element('input',''), output=element('span',''), label=element('label','');
+      const input=element('input',''), output=element('output',''), label=element('label','','track');
       input.type='range';
       input.min=0;
       input.max=max;
       input.setAttribute('aria-label',name);
       input.oninput=()=>{ state[i]=input.valueAsNumber; draw(); };
-      output.style.textTransform='none';
-      input.style.minHeight='2.2em';
-      output.style.minWidth='7em';
-      label.append(output,input);
+      const variable=element('i','');
+      variable.textContent=settings[i][0];
+      const title=element('span','');
+      title.append(['Appends','Value bound','Squared radius'][i]+' ',variable);
+      label.append(title,input,output);
       $('choices').append(label);
       return [input,output];
     });
