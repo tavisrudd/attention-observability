@@ -1,0 +1,424 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,amscd,mathtools}
+\usepackage{booktabs,needspace}
+\usepackage{tikz,float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfkeywords={softmax attention, streaming algorithms, normalization, minimax estimation},pdfauthor={Tavis Rudd},pdftitle={The Information Revealed by Future Attention Queries}}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Example}
+\input{formal-annotations}
+\input{reader-annotations}
+\input{figures}
+\title{The Information Revealed by Future Attention Queries}
+\author{Tavis Rudd}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Softmax attention returns a weighted average. How accurately can an
+observer recover the total weight from noisy answers after appending
+bounded records to fresh copies of a hidden prefix? We prove matching
+bounds on the worst relative error under a product of conjugate norms.
+Opposite probe values cancel the old numerator, but the old values
+still enter the error allowance. For the Euclidean norm at bounded
+scores, the error grows with the square root of the ratio of prefix
+length to probe length when the old values vanish. It grows linearly
+in that ratio when the old values can have full norm, up to saturation.
+At one fixed query, suppose all old records have zero value and share
+one unknown weight from a widely separated dictionary. For short
+lists of probes from that dictionary we determine the exact number
+of fresh copies needed for identification with adaptive or fixed probes.
+\end{abstract}
+
+\section{What survives normalization}\label{sec:model}
+\ReaderFocus{thm:history-energy}
+Give every record the same value. Every query returns that value,
+whether the total weight is large or small. Append one record with
+a different value. The distance the answer moves now tells us what
+fraction of the weight the new record carries. If it barely moves,
+even a small error in the answer can obscure the old weight.
+
+Suppose we have $m=4096$ records and may append $H=64$ records to
+each fresh copy. Under the Euclidean error guarantee below, with
+$R=1$, the factor multiplying the tolerance is $8$ if all old
+values vanish and $64$ if they can have magnitude one. These are
+factors in a bound up to constants. The difference persists even
+when we can repeat the experiment as often as we like.
+
+To see why, append the same key on two fresh copies, once with
+value $1$ and once with value $-1$, as in He and Yu~\cite{HeYu}.
+The two exact answers share the old contribution. One adds the
+new weight fraction and the other subtracts it. Half their difference
+recovers that fraction, but the old values still count towards the
+error in both answers.
+
+\paragraph{The experiment.}
+At a query $q$ a key $k$ has weight $\exp(\langle q,k\rangle)$.
+Keys and queries lie in a Euclidean ball about zero of radius
+$\sqrt R$, with $R\ge1$. The dimension can be any positive integer.
+Fix a target query $q$. We seek the normalizer of the hidden prefix,
+\[
+ Z=\sum_{i=1}^m \exp(\langle q,k_i\rangle).
+\]
+Each copy starts from this same hidden prefix. On it we append at most $H$ records, $1\le H\le m$. After each
+append we may ask one query of our choice. The answer includes the
+new record. We see only these answers. We may interleave copies and
+choose each action from all previous answers.
+
+Write $p$ for the weights at the current query divided by their sum
+over the entire current list, and $v$ for the corresponding scalar
+values. Every value satisfies $|v_i|\le1$. Each answer differs from
+$\langle p,v\rangle$ by at most
+\begin{equation}\label{eq:noise}
+ \eta\|p\|_s\|v\|_{s'},\qquad
+ 0<\eta\le .01,\quad 1\le s\le\infty,\quad 1/s+1/s'=1 .
+\end{equation}
+Errors may depend on the entire experiment. We take $1/\infty=0$.
+Set $a=1-1/s$ and $D=\exp(2R)$. A public bound $U$ on the
+$s'$-norm of the first $m$ values satisfies $0\le U\le m^a$.
+
+\begin{theorem}[Cost of the historical values]\label{thm:history-energy}\coverage{absent}\imports{productNorm}
+\ReaderCites{Chen,HeYu,Agrawal,Li}
+Put
+\begin{equation}\label{eq:factor}
+ T=\max\left\{(m/H)^{1/s},\ \frac{U m^{1/s}}{H},\
+              U\min(1,D/m)^a\right\}.
+\end{equation}
+The least worst-case relative error $|\widehat Z/Z-1|$ over
+deterministic observers is of order $\min(1,\eta T)$ with absolute
+constants. The worst case ranges over target queries, admissible
+prefixes and legal replies. The lower bound holds in dimension one.
+\end{theorem}
+\ReaderInteractive{energy}
+\begin{proof}
+Lemma~\ref{lem:upper} constructs the observer.
+Lemma~\ref{lem:lower} gives a pair of indistinguishable histories
+for each term of~\eqref{eq:factor}. Taking the largest gives the claim.
+\uses{lem:upper,lem:lower}\proves{thm:history-energy}
+\end{proof}
+
+The first term pays for the probes themselves. The second measures
+how much the prefix can dilute a short probe. The third remains when
+a few old keys carry most of the weight. For instance, even with
+$H=m$, taking $s=2$, $U=\sqrt m$ and $D\ge m$ leaves a factor
+$\sqrt m$. At $s=1$ the factor is always $m/H$. The same rate holds
+for plain additive error $\eta$ because our upper bound uses bounded
+values and the lower bound already allows the smaller tolerance
+in~\eqref{eq:noise}.
+
+\paragraph{Related work.}
+At $s=2$, \eqref{eq:noise} uses the scalar form of the product
+in Chen et al.~\cite[Definition 2.2]{Chen}. We require a tolerance
+on every reply. A probability guarantee for one stream would need
+separate justification across adaptive copies.
+He and Yu~\cite[Theorem 5]{HeYu} recover mass from opposite suffix
+values and optimize the attainable suffix mass using known bounds.
+Agrawal~\cite[Lemma 1]{Agrawal} repeats a maximizing key to read a
+mass against a public scale with zero old values. Without such a
+scale, a probe chosen in advance may take nearly all the weight,
+making inversion unstable.
+Li~\cite[Theorem 4.3]{Li} uses dyadic repetitions to control the
+discrepancy of two histories on longer continuations. Here we must
+find a usable scale for one unknown mass and account for the error
+allowed by both the history and the probes.
+
+\ReaderFigure{Dilution, probe cost and concentration successively determine the largest factor as the horizon grows.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\EnergyFigure
+\end{tikzpicture}
+\caption{The three factors in Theorem~\ref{thm:history-energy} on logarithmic axes for $m=4096$, $s=2$, $U=16$ and $R=\ln 8$. The largest changes from dilution to probe cost at $H=256$ and to concentration at $H=1024$. Factors below one fall outside the plot.}\label{fig:energy}
+\end{figure}
+
+\section{Finding the scale of the probe}\label{sec:upper}
+\ReaderFocus{lem:upper}
+A very heavy probe can obscure the prefix just as effectively as a
+very light one. We first find a single weight comparable to or larger
+than the heaviest old weight, without letting it overwhelm the prefix.
+We can then increase the number of copies of that weight.
+
+\needspace{14\baselineskip}
+\begin{lemma}[Choosing the scale]\label{lem:upper}\coverage{absent}
+\ReaderCites{HeYu,Agrawal}
+Using only the target query, an observer can attain relative error
+at most $200\min(1,\eta T)$.
+\end{lemma}
+\begin{proof}
+Return zero if $\eta T>1/200$. Otherwise append $J$ copies of a
+key of weight $b$ with value $1$ on one copy and $-1$ on another.
+As in He and Yu~\cite{HeYu}, half the difference of the final answers
+estimates the fraction
+\[
+ y=\frac{Jb}{Z+Jb}.
+\]
+The old numerators cancel. To recover the mass by inversion we need
+small relative error in $y$ and a margin between $y$ and one.
+Let $W$ be the largest old weight and
+$M=\max(W,b)/(Z+Jb)$. Since $\|p\|_s\le M^a$ by summing
+$p_i^s\le p_i M^{s-1}$ for finite $s$, with equality at infinity,
+the estimate satisfies
+\begin{equation}\label{eq:fraction}
+ |\widehat y-y|\le\eta(U+J^a)M^a .
+\end{equation}
+
+\paragraph{One append.}
+Partition the attainable log weights into finitely many intervals
+of width at most $\ln(1.05)$ and choose one attainable weight in
+each nonempty interval. With $J=1$ we have $M\le\min(1,D/m)$,
+so the error is at most $2\eta T$. The representative of the interval
+containing $W$ has $b\le1.05W\le1.05Z$ and passes the test
+$\widehat y\le .70$. Choose the largest passing representative.
+Then $W\le1.05b$ and $y\le .71$.
+
+\paragraph{Repetition.}
+Reuse this first reading. Double $J$, truncating at $H$, until
+$\widehat y\ge .40$ or $J=H$. Now $M\le2.1y/J$ and
+$M\le\min(1,D/m)$, so \eqref{eq:fraction} gives error at most
+$3.1\eta T$. Before each increase $y<.416$. Doubling changes the
+fraction to at most $2y/(1+y)$, so the final $y$ is still at most
+$.71$. If the threshold is reached, $y\ge .38$ and the relative
+error in $y$ is at most $9\eta T$. Otherwise $J=H$ and
+$Z\le2.1mb$, so $y\ge H/(3.1m)$. In this case
+\[
+ \frac{|\widehat y-y|}{y}
+ \le 2.1^a\eta (U/H^a+1)y^{-1/s}
+ \le 3.1\eta\left(\frac{Um^{1/s}}H+(m/H)^{1/s}\right).
+\]
+In both cases $\widehat y\ge .95y$. Return $\widehat Z=Jb(1/\widehat y-1)$.
+Then $|\widehat Z/Z-1|=|\widehat y-y|/(\widehat y(1-y))\le 33\eta T$.
+\imports{signedProbe,repeatedProbe}\proves{lem:upper}
+\end{proof}
+
+The proof only needs representatives of occupied intervals. It works
+for a finite positive weight alphabet of ratio at most $D$, even with
+gaps. The amplitude restriction has a different role. If probe values
+could be arbitrarily large, using magnitude $\max(1,U)$ and dividing
+the difference by twice that magnitude would replace $U$ by at most
+one. The probe term alone would then suffice up to constants.
+
+\section{Histories with common replies}\label{sec:lower}
+\ReaderFocus{lem:lower}
+The observer might try to learn about one query by asking another.
+We arrange that every possible continuation admits the same replies
+in two worlds. The number of keys carrying a large share of the mass
+will distinguish the three obstructions.
+
+\begin{lemma}[Indistinguishable prefixes]\label{lem:lower}\coverage{absent}
+Even for scalar keys, every observer incurs relative error at least
+$\min(1,\eta T)/512$ on some legal experiment.
+\end{lemma}
+\begin{proof}
+Put $h$ keys at $\sqrt R$ and the remaining $m-h$ at $-\sqrt R$.
+Give all keys the same value $u$. In the second world move the
+positive keys inward by $\kappa/\sqrt R$, where $0<\kappa\le1/16$.
+At the target $q=\sqrt R$ the positive group carries at least half
+the original mass whenever $h\ge m/(D+1)$. Its weight drops by a
+fraction $1-\exp(-\kappa)\ge\kappa/2$. Thus a single estimate has
+relative error at least $\kappa/8$ in one world, by the triangle
+inequality.
+
+At any legal query $x$, write $Z_0,Z_1$ for the two prefix masses,
+$b$ for the vector of suffix weights and $B$ for their sum. Each
+changed weight has ratio between $\exp(-\kappa)$ and $\exp(\kappa)$.
+In particular $|Z_1-Z_0|\le2\kappa Z_1$. We always return the
+first world's exact answer. To justify this choice we need only
+bound the gap between the exact answers by the second world's
+allowance. Below $p$ and $v$ refer to that world.
+
+\paragraph{Cost of the probes.}
+Take $h=\lceil m/2\rceil$ and $u=0$. By H\"older's inequality the
+suffix numerator has magnitude at most $\|b\|_s\|v\|_{s'}$. The
+difference between the two reciprocals of the total masses therefore
+gives an answer gap at most
+\[
+ \frac{|Z_1-Z_0|}{Z_0+B}\,
+ \frac{\|b\|_s}{Z_1+B}\,\|v\|_{s'} .
+\]
+For $m\ge2$ at least $m/3$ old keys in the first world maximize
+the weight at $x$. Each retains at least $\exp(-\kappa)$ times
+that weight in the second. Consequently
+\[
+ \frac{\|b\|_s}{Z_1+B}
+ \le \exp(\kappa)(3H/m)^{1/s}\|p\|_s .
+\]
+For $m=1$ the left side is already at most $\|p\|_s$.
+Since $|Z_1-Z_0|\le2\kappa Z_0$ as well, we may take
+$\kappa=\min(1,\eta(m/H)^{1/s})/32$.
+
+\paragraph{Dilution.}
+Keep the balanced groups and set $u=U/m^a$. The old and suffix
+averages differ by at most two, so the answer gap is at most
+\begin{equation}\label{eq:gap}
+ \frac{2B|Z_1-Z_0|}{(Z_1+B)(Z_0+B)} .
+\end{equation}
+For $m\ge2$ the same maximizing keys give $B/(Z_0+B)\le3H/m$,
+which holds also for $m=1$. The gap is at most $12\kappa H/m$.
+Since $\|p\|_s\ge(m+H)^{-a}$ and $\|v\|_{s'}\ge U$, we may take
+$\kappa=\min(1,\eta U m^{1/s}/H)/32$ whenever $U>0$.
+
+\paragraph{Concentration.}
+Take $h=\lceil m/D\rceil$ and again $u=U/m^a$ with $U>0$.
+Let $f$ be the share of total weight on the positive group in
+the second world. Only this group changes, so
+$|Z_1-Z_0|\le2\kappa f(Z_1+B)$. Now \eqref{eq:gap} is at most
+$4\kappa f$, whereas H\"older's inequality on this group gives
+$\|p\|_s\ge f/h^a$. Take $\kappa=\min(1,\eta U/h^a)/16$.
+Since $h\le2\max(1,m/D)$ this suffices for the third term.
+
+In each construction the replies agree after any common sequence
+of actions. Induction on the next action, including a reset, gives
+identical transcripts. When $U=0$ only the first construction is
+needed. Taking the strongest of the applicable bounds proves the lemma.
+\proves{lem:lower}
+\end{proof}
+
+\needspace{17\baselineskip}
+\section{Counting fresh copies}\label{sec:lists}
+\ReaderFocus{thm:fresh-lists}
+For finite $s$, when $H\le m\eta^s$ the probe term alone gives order-one risk over
+unrestricted histories. Suppose instead that we know the mass must
+lie on one of several widely separated levels. A short experiment
+can then reveal which side of a boundary contains the mass. We now
+charge for each fresh copy and allow only one fixed query.
+
+\begin{theorem}[Fresh lists for separated weights]\label{thm:fresh-lists}\coverage{absent}
+\ReaderCites{Snir}
+Let $G\ge4m/\eta$. The allowed weights are $G^i$ for
+$i=1,\ldots,L$. The prefix consists of $m$ copies of one unknown
+weight with zero values. Each fresh list starts at this prefix and
+admits at most $H$ appends. Assume $H\le m\eta^s$ for
+\eqref{eq:noise} with $s<\infty$, or $H\le m\eta$ for additive
+error $\eta$. The minimum numbers of lists for deterministic
+identification of $i$ are
+\[
+ \left\lceil\log_{H+1} L\right\rceil
+ \quad\text{with adaptive probes},\qquad
+ \left\lceil\frac{L-1}{H}\right\rceil
+ \quad\text{with all probes fixed in advance}.
+\]
+Adaptive probes may interleave lists. Fixed probes allow joint decoding.
+\end{theorem}
+
+For $m=30000$, $\eta=.01$, $s=2$ and $H=3$, a list can distinguish
+four consecutive groups. Among $L=16$ levels, test exponents $5,9,13$ in order.
+The first test strictly above the hidden exponent selects a group.
+\[
+\begin{array}{c|cccc}
+ \text{First crossing} & 5 & 9 & 13 & \text{none} \\
+ \hline
+ \text{Possible }i & 1\text{--}4 & 5\text{--}8 & 9\text{--}12 & 13\text{--}16
+\end{array}
+\]
+Three more tests within that group finish the search. Thus two
+adaptive lists suffice, while five fixed lists are necessary. This uses
+$G\ge12000000$. Such weights are attainable at $q=\sqrt R$ with
+keys $i\ln(G)/\sqrt R$ when $R=L\ln G$, provided we restrict the
+available keys to this dictionary.
+
+\begin{proof}
+The counts are those of parallel ordered search with $H$ comparisons
+per round~\cite[Section 2]{Snir}. We show why a list implements one
+such round and why adaptive probes within a list cannot beat the count.
+
+\paragraph{Testing boundaries.}
+To test the boundary between $j-1$ and $j$, append weight $G^j$.
+Plan $\ell\le H$ distinct boundaries in increasing order. For product
+error give the probe at position $t$ value $2^{t-\ell}$ and divide
+the answer by this value. The scaled values seen so far have sum
+less than two. Thus the scaled error is at most $2\eta$, even if
+one weight dominates. For additive error give every probe value
+one and use the answer directly.
+
+Until $j>i$, the scaled exact answer is at most $H/m\le\eta$.
+At the first strict crossing the newest weight alone contributes
+at least $1/(1+(m+H)/G)$ to the scaled answer. Comparing with
+$1/2$ detects the crossing. Ignore later answers on that list.
+The smallest probe value in this construction may require $H-1$
+fractional bits.
+
+The crossing partitions the levels into at most $H+1$ consecutive
+groups. Divide the remaining candidates as evenly as possible at
+each round. After $F$ rounds at most $\lceil L/(H+1)^F\rceil$
+candidates remain. A fixed design tests all $L-1$ boundaries in
+batches of at most $H$.
+
+\paragraph{What an adversary can conceal.}
+On each list reply zero up to the first strict crossing. From that
+crossing onward return the exact average of the suffix alone.
+Write $b$ for the suffix weights and $B$ for their sum.
+Before crossing, H\"older's inequality bounds the exact answer in
+magnitude by
+\[
+ \frac{\|b\|_s\|v\|_{s'}}{mG^i+B}
+ \le (H/m)^{1/s}\|p\|_s\|v\|_{s'} .
+\]
+After crossing, the discrepancy of the suffix average from the
+exact answer is at most
+\[
+ \frac{mG^i}{B}\,\frac{\|b\|_s\|v\|_{s'}}{mG^i+B}
+ \le \frac{m}{G}\|p\|_s\|v\|_{s'} .
+\]
+For additive error the corresponding bounds are $H/m$ and $m/G$
+by boundedness of the values. All replies are therefore legal.
+
+Record the local crossing position on each of $F$ lists, allowing
+one extra possibility for no crossing. This vector determines the
+transcript. Indeed, having reconstructed the earlier answers we
+know which list the observer uses next and what it appends. Its
+local position tells us which reply to give. There are at most
+$(H+1)^F$ transcripts. With fixed probes each crossing position
+is nondecreasing in $i$, counting no crossing last. The whole
+vector changes at most $FH$ times. Identification requires at
+least $L$ transcripts, giving both lower bounds.
+\imports{parallelSearch}\proves{thm:fresh-lists}
+\end{proof}
+
+\section{Conclusion}\label{sec:end}
+\ReaderFocus{thm:history-energy}
+The old values can disappear from the signal while still determining
+the accuracy of the experiment. A longer suffix counters dilution.
+It need not counter concentration, since a few heavy old keys can
+keep the error allowance large. The separated dictionary shows a
+different use of a fresh copy. It lets the observer place the next
+set of boundaries after seeing the preceding answers. For general
+prefixes, what is the minimum worst-case number of fresh copies
+needed to attain the rate of Theorem~\ref{thm:history-energy} up to
+universal constants? Even for the dictionary, the
+crossing argument leaves open the exact cost when an equal-weight
+probe can be distinguished from a lighter one.
+
+\input{disclosure}
+\begin{thebibliography}{99}
+\bibitem{Agrawal} A. Agrawal.
+Space Bounds for Streaming Softmax Attention.
+Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25107898}{doi:10.5281/zenodo.25107898}.
+\bibitem{Chen} J. Y. Chen, Y. Feng, P. Indyk, M. Kapralov, E. Kochetkova and B. Prokhorov.
+Towards Tight Bounds for Streaming Attention.
+\href{https://arxiv.org/abs/2606.07205v1}{arXiv:2606.07205v1}.
+\bibitem{HeYu} J. He and D. Yu.
+Finite-Horizon Observability and Streaming Complexity of Softmax Attention.
+\href{https://arxiv.org/abs/2612.10650v1}{arXiv:2612.10650v1}.
+\bibitem{Li} C. Li.
+How Far Must You Test a KV Cache? Sharp Continuation Bounds for Attention.
+Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24693580}{doi:10.5281/zenodo.24693580}.
+\bibitem{Snir} M. Snir.
+On Parallel Searching.
+\emph{SIAM Journal on Computing} \textbf{14} (1985), 688--708.
+\href{https://doi.org/10.1137/0214051}{doi:10.1137/0214051}.
+\end{thebibliography}
+\end{document}

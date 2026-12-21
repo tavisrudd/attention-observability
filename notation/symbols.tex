@@ -1,0 +1,359 @@
+% Reader notation for attention-observability.
+
+% sec:model
+\ReaderSymbol{sec:model}{m}
+  {Prefix length}{Positive integer}
+  {Every fresh copy starts with the same $m$ hidden key–value pairs.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{m}{restriction}
+  {Appends increase the length of a copy while $m$ stays fixed.}
+\ReaderSymbol{sec:model}{H}
+  {Append budget}{Positive integer}
+  {Each copy can accept up to $H$ new tokens.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{H}{restriction}
+  {$1\le H\le m$. A reset starts a fresh budget.}
+\ReaderSymbol{sec:model}{R}
+  {Squared radius}{Real parameter}
+  {Keys and queries lie in a Euclidean ball of radius $\sqrt R$.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{R}{restriction}
+  {$R\ge 1$ in the softmax bounds.}
+\ReaderSymbol{sec:model}{q}
+  {Target query}{Vector}
+  {The observer seeks the original mass at this query.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{q}{restriction}
+  {$\|q\|_2\le\sqrt R$. The lower bound permits probes at other legal queries.}
+\ReaderSymbol{sec:model}{k}
+  {Key}{Vector}
+  {The score of a key at $q$ is its inner product with $q$.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{k}{restriction}
+  {$\|k\|_2\le\sqrt R$ for both hidden and appended keys.}
+\ReaderAlias{sec:model}{k}{k_i}
+\ReaderSymbol{sec:model}{i}
+  {Token index}{Positive integer}
+  {The index selects a record in the list.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{i}{restriction}
+  {A sum over the original prefix runs from $1$ to $m$.}
+\ReaderSymbol{sec:model}{v}
+  {Values}{Real vector}
+  {The entries are the scalar values of the tokens in the indicated list.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{v}{restriction}
+  {Each entry has magnitude at most one under the bounded probe assumption.}
+\ReaderSymbol{sec:model}{v_i}
+  {Token value}{Real scalar}
+  {This is the scalar attached to the key $k_i$.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{v_i}{restriction}
+  {$|v_i|\le 1$ for a bounded token.}
+\ReaderSymbol{sec:model}{p}
+  {Attention weights}{Probability vector}
+  {Divide each exponential score by the sum of all exponential scores in the current copy.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{p}{fact}
+  {The weights sum to one and include the newest token.}
+\ReaderSymbol{sec:model}{Z}
+  {Original mass}{Positive real}
+  {Sum the exponential scores of the hidden prefix at the specified query.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{Z}{restriction}
+  {Appended weights are excluded even when the answer includes them.}
+\ReaderSymbol{sec:model}{\widehat Z}
+  {Mass estimate}{Real scalar}
+  {The observer estimates the original mass from the noisy answers.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{\widehat Z}{fact}
+  {Its relative error is $|\widehat Z-Z|/Z$.}
+\ReaderSymbol{sec:model}{s}
+  {Weight exponent}{Norm parameter}
+  {The error guarantee measures the normalized weights in the $s$-norm.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{s}{restriction}
+  {$1\le s\le\infty$ with $1/\infty=0$.}
+\ReaderSymbol{sec:model}{s'}
+  {Conjugate exponent}{Norm parameter}
+  {The value norm uses the exponent satisfying $1/s+1/s'=1$.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{s'}{fact}
+  {At $s=1$ this is the maximum norm and at $s=\infty$ it is the sum of absolute values.}
+\ReaderSymbol{sec:model}{a}
+  {Value norm exponent}{Real number}
+  {$a=1-1/s=1/s'$ controls how the norm of a constant list grows.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{a}{fact}
+  {A length-$m$ vector of ones has conjugate norm $m^a$.}
+\ReaderSymbol{sec:model}{U}
+  {Historical value bound}{Nonnegative real}
+  {This public upper bound applies to the conjugate norm of the values before any appends.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{U}{restriction}
+  {$0\le U\le m^a$. The actual norm can be smaller.}
+\ReaderSymbol{sec:model}{\eta}
+  {Noise level}{Positive real}
+  {This coefficient multiplies the product of the weight and value norms in the error allowance.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{\eta}{restriction}
+  {$0<\eta\le 0.01$. Each answer may have a different legal error.}
+\ReaderSymbol{sec:model}{D}
+  {Weight ratio bound}{Positive real}
+  {At a fixed legal query the ratio of any two weights is at most $D=\exp(2R)$.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{D}{fact}
+  {Each inner product lies between $-R$ and $R$.}
+\ReaderSymbol{sec:model}{T}
+  {Error multiplier}{Positive real}
+  {The largest of the probe cost $(m/H)^{1/s}$, dilution $U m^{1/s}/H$ and concentration $U\min(1,D/m)^a$ controls recovery.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{T}{fact}
+  {The worst relative error is $\min\{1,\eta T\}$ up to absolute constants.}
+\ReaderSymbol{sec:model}{\ln}
+  {Natural logarithm}{Real function}
+  {The natural logarithm converts weight ratios to differences of scores.}
+  {}
+  {sec:model}
+\ReaderDetail{sec:model}{\ln}{restriction}
+  {Its argument is positive.}
+
+% sec:upper
+\ReaderSymbol{sec:upper}{p_i}
+  {Normalized weight}{Positive real}
+  {The fraction of the current mass assigned to token $i$.}
+  {}
+  {sec:upper}
+\ReaderDetail{sec:upper}{p_i}{fact}
+  {The denominator includes every append so far on this copy.}
+\ReaderSymbol{sec:upper}{b}
+  {Probe weight}{Positive real}
+  {Each repeated probe has this unnormalized weight at the target query.}
+  {}
+  {sec:upper}
+\ReaderDetail{sec:upper}{b}{restriction}
+  {A legal key must realize the chosen weight.}
+\ReaderSymbol{sec:upper}{J}
+  {Repetition count}{Positive integer}
+  {Each of two matched copies receives $J$ probes of the same weight.}
+  {}
+  {sec:upper}
+\ReaderDetail{sec:upper}{J}{restriction}
+  {$1\le J\le H$ on either copy.}
+\ReaderSymbol{sec:upper}{y}
+  {Suffix fraction}{Real number}
+  {The added mass accounts for a fraction $Jb/(Z+Jb)$ of the total.}
+  {}
+  {sec:upper}
+\ReaderDetail{sec:upper}{y}{fact}
+  {$0<y<1$. Inversion gives $Z=Jb(1/y-1)$.}
+\ReaderSymbol{sec:upper}{\widehat y}
+  {Observed fraction}{Real number}
+  {Half the difference of the answers on the positive and negative copies estimates $y$.}
+  {}
+  {sec:upper}
+\ReaderDetail{sec:upper}{\widehat y}{fact}
+  {Subtraction cancels the original numerator while each answer retains its error allowance.}
+\ReaderSymbol{sec:upper}{W}
+  {Largest hidden weight}{Positive real}
+  {The largest unnormalized weight among the original tokens at the target query.}
+  {}
+  {sec:upper}
+\ReaderDetail{sec:upper}{W}{fact}
+  {$W\le Z\le mW$.}
+\ReaderSymbol{sec:upper}{M}
+  {Largest normalized weight}{Positive real}
+  {This is the maximum attention probability after adding the probes.}
+  {}
+  {sec:upper}
+\ReaderDetail{sec:upper}{M}{fact}
+  {The weight norm obeys $\|p\|_s\le M^a$.}
+
+% sec:lower
+\ReaderSymbol{sec:lower}{x}
+  {Probe query}{Real scalar}
+  {The adversary must give consistent answers even when a probe uses a different query from the target.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{x}{restriction}
+  {The query satisfies $-\sqrt R\le x\le\sqrt R$.}
+\ReaderSymbol{sec:lower}{h}
+  {Positive group size}{Positive integer}
+  {In the first prefix this many keys are at the positive endpoint.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{h}{restriction}
+  {The remaining $m-h$ keys are at the negative endpoint.}
+\ReaderSymbol{sec:lower}{u}
+  {Common old value}{Real scalar}
+  {Both worlds assign this value to every old token.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{u}{fact}
+  {The probe construction takes $u=0$. The other two take $u=U/m^a$ to attain the norm bound.}
+\ReaderSymbol{sec:lower}{\kappa}
+  {Perturbation size}{Positive real}
+  {In the second prefix the positive group moves inward by $\kappa/\sqrt R$.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{\kappa}{fact}
+  {The score of each moved key changes by at most $\kappa$ at every legal query.}
+\ReaderSymbol{sec:lower}{Z_0}
+  {First prefix mass}{Positive real}
+  {Total unnormalized weight of the original tokens in the first construction at the query under consideration.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{Z_0}{restriction}
+  {The suffix mass is accounted for separately.}
+\ReaderSymbol{sec:lower}{Z_1}
+  {Second prefix mass}{Positive real}
+  {Total unnormalized weight of the original tokens after the positive group moves inward.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{Z_1}{restriction}
+  {The query is the same as for $Z_0$ and the suffix is excluded.}
+\ReaderSymbol{sec:lower}{b}
+  {Suffix weights}{Vector of positive reals}
+  {Each entry is the exponential score of one appended key at the current query.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{b}{fact}
+  {The sum of the entries is the suffix mass $B$.}
+\ReaderSymbol{sec:lower}{B}
+  {Suffix mass}{Nonnegative real}
+  {Sum the unnormalized weights of all tokens appended to this copy at the current query.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{B}{fact}
+  {Adding this mass to the prefix mass gives the denominator of the answer.}
+\ReaderSymbol{sec:lower}{f}
+  {Positive group share}{Real fraction}
+  {This fraction of total mass in the second world belongs to the moved group.}
+  {}
+  {sec:lower}
+\ReaderDetail{sec:lower}{f}{restriction}
+  {The denominator includes the suffix.}
+
+% sec:lists
+\ReaderSymbol{sec:lists}{G}
+  {Level ratio}{Positive real}
+  {Successive admissible weights in the dictionary differ by this factor.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{G}{restriction}
+  {$G\ge 4m/\eta$ separates the responses before and after a crossing.}
+\ReaderSymbol{sec:lists}{L}
+  {Number of levels}{Positive integer}
+  {The hidden weight is one of $L$ successive powers of $G$.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{L}{fact}
+  {When $L=1$ the observer already knows the answer.}
+\ReaderSymbol{sec:lists}{F}
+  {Number of lists}{Nonnegative integer}
+  {The observer uses $F$ copies of the same hidden prefix.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{F}{restriction}
+  {Each copy permits at most $H$ insertions.}
+\ReaderSymbol{sec:lists}{i}
+  {Hidden level}{Positive integer}
+  {All $m$ old tokens have the same weight $G^i$.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{i}{restriction}
+  {$1\le i\le L$ and the target mass is $mG^i$.}
+\ReaderSymbol{sec:lists}{j}
+  {Boundary level}{Positive integer}
+  {A probe of weight $G^j$ tests whether the hidden level is below $j$.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{j}{fact}
+  {A probe exceeds the hidden weight exactly when $j>i$.}
+\ReaderSymbol{sec:lists}{t}
+  {Test position}{Positive integer}
+  {This is the position of the current probe in its planned list.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{t}{restriction}
+  {$1\le t\le\ell$.}
+\ReaderSymbol{sec:lists}{\ell}
+  {Planned list length}{Positive integer}
+  {The list contains this many boundary tests in increasing order.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{\ell}{restriction}
+  {$\ell\le H$. The value at position $t$ is $2^{t-\ell}$ in the scaled construction.}
+
+% sec:upper
+\ReaderUse{sec:upper}{sec:model}{m}
+\ReaderUse{sec:upper}{sec:model}{H}
+\ReaderUse{sec:upper}{sec:model}{s}
+\ReaderUse{sec:upper}{sec:model}{U}
+\ReaderUse{sec:upper}{sec:model}{a}
+\ReaderUse{sec:upper}{sec:model}{D}
+\ReaderUse{sec:upper}{sec:model}{\eta}
+\ReaderUse{sec:upper}{sec:model}{p}
+\ReaderUse{sec:upper}{sec:model}{Z}
+\ReaderUse{sec:upper}{sec:model}{T}
+\ReaderUse{sec:upper}{sec:model}{\ln}
+\ReaderUse{sec:upper}{sec:model}{\widehat Z}
+
+% sec:lower
+\ReaderUse{sec:lower}{sec:model}{m}
+\ReaderUse{sec:lower}{sec:model}{H}
+\ReaderUse{sec:lower}{sec:model}{s}
+\ReaderUse{sec:lower}{sec:model}{U}
+\ReaderUse{sec:lower}{sec:model}{a}
+\ReaderUse{sec:lower}{sec:model}{R}
+\ReaderUse{sec:lower}{sec:model}{D}
+\ReaderUse{sec:lower}{sec:model}{\eta}
+\ReaderUse{sec:lower}{sec:model}{p}
+\ReaderUse{sec:lower}{sec:model}{v}
+\ReaderUse{sec:lower}{sec:model}{q}
+\ReaderUse{sec:lower}{sec:model}{s'}
+\ReaderUse{sec:lower}{sec:model}{T}
+
+% sec:lists
+\ReaderUse{sec:lists}{sec:model}{m}
+\ReaderUse{sec:lists}{sec:model}{H}
+\ReaderSymbol{sec:lists}{s}
+  {Weight exponent}{Norm parameter}
+  {The product error uses the $s$-norm of the normalized weights.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{s}{restriction}
+  {For the product guarantee here $1\le s<\infty$ and $H\le m\eta^s$.}
+\ReaderSymbol{sec:lists}{\eta}
+  {Noise level}{Positive real}
+  {This is the coefficient in the product error or the absolute tolerance in the additive model.}
+  {}
+  {sec:lists}
+\ReaderDetail{sec:lists}{\eta}{restriction}
+  {$0<\eta\le 0.01$. The horizon is at most $m\eta^s$ for product error and $m\eta$ for additive error.}
+\ReaderUse{sec:lists}{sec:model}{p}
+\ReaderUse{sec:lists}{sec:model}{v}
+\ReaderUse{sec:lists}{sec:model}{q}
+\ReaderUse{sec:lists}{sec:model}{s'}
+\ReaderUse{sec:lists}{sec:model}{R}
+\ReaderUse{sec:lists}{sec:model}{\ln}
+\ReaderUse{sec:lists}{sec:lower}{b}
+\ReaderUse{sec:lists}{sec:lower}{B}

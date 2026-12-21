@@ -1,0 +1,18 @@
+digraph manuscript {
+  rankdir=BT;
+  node [shape=box, style=filled];
+  "lem:lower" [fillcolor="#ffffff", tooltip="absent"];
+  "lem:upper" [fillcolor="#ffffff", tooltip="absent"];
+  "thm:fresh-lists" [fillcolor="#ffffff", tooltip="absent"];
+  "thm:history-energy" [fillcolor="#ffffff", tooltip="absent"];
+  "parallelSearch" [shape=note, fillcolor="#eeeeee"];
+  "productNorm" [shape=note, fillcolor="#eeeeee"];
+  "repeatedProbe" [shape=note, fillcolor="#eeeeee"];
+  "signedProbe" [shape=note, fillcolor="#eeeeee"];
+  "lem:lower" -> "thm:history-energy" [style=solid];
+  "lem:upper" -> "thm:history-energy" [style=solid];
+  "parallelSearch" -> "thm:fresh-lists" [style=dotted];
+  "productNorm" -> "thm:history-energy" [style=dotted];
+  "repeatedProbe" -> "lem:upper" [style=dotted];
+  "signedProbe" -> "lem:upper" [style=dotted];
+}

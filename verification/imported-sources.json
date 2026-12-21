@@ -1,0 +1,105 @@
+{
+  "schema": "attention-observability-imported-sources-v1",
+  "sources": {
+    "productNorm": {
+      "citation": "Chen",
+      "version": "arXiv:2606.07205v1",
+      "sha256": "0636b951a3f9c660f6ba7cc6926bfbfea69aad4682486682ef5707fa20d76c3d",
+      "read_depth": "Partial. Definition 2.2 and surrounding problem statement.",
+      "pinpoint": "Definition 2.2",
+      "used": "The error scale for scalar values at s = 2 comes from the streaming attention model.",
+      "conventions": [
+        {
+          "aspect": "normalization",
+          "requirement": "Multiply the Euclidean norm of the softmax probability vector by the Frobenius norm of the value matrix.",
+          "matched": "With one scalar per token, the Frobenius norm equals the Euclidean norm of the vector of all values. The exponent pair (s, s′) extends this scale."
+        },
+        {
+          "aspect": "timing",
+          "requirement": "The prefix at step j contains token j.",
+          "matched": "Each observation follows an append and includes its weight and value."
+        },
+        {
+          "aspect": "probability",
+          "requirement": "The definition specifies a probability of accuracy for an algorithm.",
+          "matched": "The oracle allows arbitrary replies inside the stated tolerance on each call. We use the scale alone and assume no probabilistic guarantee across copies."
+        }
+      ]
+    },
+    "signedProbe": {
+      "citation": "HeYu",
+      "version": "arXiv:2612.10650v1",
+      "sha256": "16acc4233c2e7734c3a8a847b7bf66169a5ff521654bbcb361a9e59a7e91528c",
+      "read_depth": "Partial. Section IV-B, Theorem 5 and its proof.",
+      "pinpoint": "Theorem 5, proof of (8)",
+      "used": "Subtract two signed responses to isolate the suffix fraction and invert the fraction for historical mass.",
+      "conventions": [
+        {
+          "aspect": "sign",
+          "requirement": "Use identical suffix keys and values of opposite signs along the same unit direction. Divide the difference by twice the value bound.",
+          "matched": "Both copies start at the same prefix. Their scalar probes have values +1 and −1. Half the positive response minus half the negative response cancels the historical numerator."
+        },
+        {
+          "aspect": "scale",
+          "requirement": "The suffix mass must be positive and attainable at the chosen query within the horizon.",
+          "matched": "Appending J copies of a legal key of weight b realizes Jb, with J at most H. The historical mass is Z. The public U bounds the historical value norm, unlike the mass bound in Theorem 5."
+        },
+        {
+          "aspect": "error",
+          "requirement": "The source controls each decoded response uniformly before differencing.",
+          "matched": "The two value vectors have equal norms, so the two response tolerances coincide. We bound the error of the fraction and its inverse directly under this tolerance."
+        }
+      ]
+    },
+    "repeatedProbe": {
+      "citation": "Agrawal",
+      "version": "10.5281/zenodo.25107898, v1",
+      "sha256": "4118afb7712c58780a259cc231c86dabc25eb3caec169cbe46ef8364ff80ca41",
+      "read_depth": "Partial. Lemma 1 and its proof.",
+      "pinpoint": "Lemma 1, continuation and inversion step",
+      "used": "Use repeated keys to control the largest normalized weight in an experiment that reads the suffix fraction.",
+      "conventions": [
+        {
+          "aspect": "hypothesis",
+          "requirement": "The construction starts with zero historical values and appends J copies of a key attaining the largest score.",
+          "matched": "Here the signed experiment handles general historical values. We select an attainable weight and retain the ratio between the largest historical weight and this selected weight in the estimate."
+        },
+        {
+          "aspect": "normalization",
+          "requirement": "The source bounds J times the squared Euclidean norm of the weights using the largest normalized coordinate.",
+          "matched": "We bound the s-norm by the largest normalized coordinate raised to 1−1/s and account separately for the norm of the old values."
+        },
+        {
+          "aspect": "loss",
+          "requirement": "Inversion on a calibrated interval gives absolute mass error in units of the appended mass.",
+          "matched": "Our proof estimates the relative error and treats the case where J reaches H before the suffix takes a constant fraction."
+        }
+      ]
+    },
+    "parallelSearch": {
+      "citation": "Snir",
+      "version": "SIAM Journal on Computing 14 (1985), 688–708, doi:10.1137/0214051",
+      "sha256": "aa72bebc7a51f02e9ee887b3b11a51de138165d1304a66e903016e593e6b9637",
+      "read_depth": "Partial. Section 2, range search definition and the comparison arguments for Theorems 2.1 and 2.2.",
+      "pinpoint": "Section 2, Theorems 2.1 and 2.2, pp. 690–691",
+      "used": "Use the balanced subdivision of ordered possibilities and identify the comparison counts after reducing fresh lists to ordered tests.",
+      "conventions": [
+        {
+          "aspect": "objects",
+          "requirement": "A target distinct from n table entries lies in one of n+1 gaps.",
+          "matched": "The L possible hidden weights correspond to the gaps between L−1 decision thresholds. A probe tests a strict crossing, placing equality on the side without a crossing."
+        },
+        {
+          "aspect": "resource",
+          "requirement": "A parallel step can examine p table entries and select among p+1 ordered subintervals.",
+          "matched": "One fresh list tests up to H ordered thresholds. We count lists, with p = H. A fixed design has at most FH thresholds in total."
+        },
+        {
+          "aspect": "adaptivity",
+          "requirement": "The classical comparison model charges each parallel batch of table accesses.",
+          "matched": "Our probes may adapt within a list and interleave lists. A separate replay argument bounds the number of transcripts in this stronger experiment."
+        }
+      ]
+    }
+  }
+}

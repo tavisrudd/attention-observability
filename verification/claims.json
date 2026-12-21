@@ -1,0 +1,63 @@
+{
+  "schema": "attention-observability-claims-v1",
+  "coverage_summary": {
+    "absent": 4,
+    "fragment": 0,
+    "conditional_deduction": 0,
+    "complete": 0
+  },
+  "claims": [
+    {
+      "manuscript_label": "thm:history-energy",
+      "objects": "The original softmax normalizer at a target query, estimated from noisy responses on copies of the same hidden prefix.",
+      "hypotheses": "The prefix has m records. Every copy permits up to H appends with 1 ≤ H ≤ m. Keys and queries have norm at most √R with R ≥ 1. Scalar values have magnitude at most one. U bounds the conjugate norm of the old values. The error scale uses both old and appended values. The observer is deterministic, 0 < η ≤ .01, 1 ≤ s ≤ ∞ and 0 ≤ U ≤ m^(1−1/s).",
+      "conclusion": "The worst relative error has order min(1, ηT), uniformly over the norm exponent. T is the largest of the probe, dilution and concentration factors. The worst case ranges over targets, histories and replies. Dimension one suffices for the lower bound.",
+      "cautions": "The rate measures accuracy with unrestricted access to copies. It gives no storage bound for an algorithm with access to the hidden state.",
+      "proof_route": "Combine the estimator at the target query with the three obstructions to distinguishing hidden prefixes.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "35f2d05a0734d519e3fadf14045f66fd4bccdcfc90f6071102970e7d472a0028"
+    },
+    {
+      "manuscript_label": "lem:upper",
+      "objects": "Pairs of repeated probes of equal weight and opposite values.",
+      "hypotheses": "Copies begin at the same prefix. The public value bound and product error apply to every observation. The probe weight and repetition count are chosen within the allowed range.",
+      "conclusion": "At the target query alone, relative error at most 200 min(1, ηT) is attainable.",
+      "cautions": "The two responses need not have independent errors. Subtraction removes the historical numerator while retaining the historical contribution to the error bound.",
+      "proof_route": "Screen single probes for a usable weight, then increase repetition until the measured fraction crosses a threshold or the horizon is reached. Invert the suffix fraction with separate error estimates for the two stopping cases.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "f9c974f54d35d3dd6b0c1c31528bb4b74f2d0b5d96455c7fb8a5634787b2d093"
+    },
+    {
+      "manuscript_label": "lem:lower",
+      "objects": "Pairs of scalar histories with different target masses and a common sequence of legal responses.",
+      "hypotheses": "All legal queries are available. The adversary may choose errors separately at each step within the product bound.",
+      "conclusion": "For every deterministic observer some legal experiment on scalar keys forces relative error at least min(1, ηT)/512.",
+      "cautions": "The hard prefixes can depend on the parameters. A bound for one pair need only cover its corresponding term.",
+      "proof_route": "Move the positive group of endpoint keys a small distance inward. Use zero values for the probe term and constant values for the other terms. Balance the groups for dilution and concentrate weight on a small group for the last term. Equal replies force the same estimate in both worlds.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "4906443e3d1ffb46d15460772ba57bcd4d26963ec3b4a8dd5e610c56f4c23fa2"
+    },
+    {
+      "manuscript_label": "thm:fresh-lists",
+      "objects": "Exact identification of one of L possible weights from fresh lists, with one fixed query.",
+      "hypotheses": "The hidden prefix has m identical weights and zero values. Both history and probes use powers of G with G ≥ 4m/η. For product error assume finite s and H ≤ mη^s. For additive error assume H ≤ mη.",
+      "conclusion": "The least deterministic list count is the ceiling of log base H+1 of L for adaptive designs and the ceiling of (L−1)/H for fixed designs.",
+      "cautions": "These counts use the separated dictionary promise and a short horizon. Neither the unrestricted minimax problem nor multiple queries have this search model.",
+      "proof_route": "Test thresholds in increasing order. The first strict crossing determines an interval. Conversely a legal reply rule lets the crossing positions reconstruct even an interleaved transcript. Fixed lists have at most FH+1 joint patterns.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "3b9b054c0d979202295bba46f90d074c2d66f320ff47f7a6589c86dbc065f05e"
+    }
+  ]
+}

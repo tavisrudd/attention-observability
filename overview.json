@@ -1,0 +1,18 @@
+{
+  "context": "How much weight lies behind a weighted average? Opposite probes cancel the old numerator. The [old values](result:thm:history-energy) still determine how accurately the answers reveal the total weight.",
+  "figure": {
+    "title": "When does a longer probe stop helping?",
+    "text": "At a value norm bound of 16 and radius parameter ln 8, the concentration factor takes over at 1024 appends. Compare the three factors before and after that point. They determine the error up to constants and saturation."
+  },
+  "results": [
+    ["thm:history-energy","The worst relative error for bounded probes and arbitrarily many fresh copies."],
+    ["lem:upper","Choose the weight before increasing the number of probes."],
+    ["lem:lower","Two prefixes admit the same replies even away from the target query."],
+    ["thm:fresh-lists","Exact copy counts for short lists and widely separated weights at one query."]
+  ],
+  "matters": [
+    "Even a suffix as long as the prefix may leave a large error if a few old keys dominate.",
+    "For 16 widely separated levels and three tests per copy in the example, choosing the next tests after seeing the answers cuts the cost from five copies to two."
+  ],
+  "related": [{"paper":"editable-softmax-attention","relation":"How many bits preserve future answers when records can be deleted? Here the observer sees only answers after appends."}]
+}

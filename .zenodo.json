@@ -1,0 +1,23 @@
+{
+  "title": "The Information Revealed by Future Attention Queries",
+  "description": "Softmax attention returns a weighted average. How accurately can an observer recover the total weight from noisy answers after appending bounded records to fresh copies of a hidden prefix? We prove matching bounds on the worst relative error under a product of conjugate norms. Opposite probe values cancel the old numerator, but the old values still enter the error allowance. For the Euclidean norm at bounded scores, the error grows with the square root of the ratio of prefix length to probe length when the old values vanish. It grows linearly in that ratio when the old values can have full norm, up to saturation. At one fixed query, suppose all old records have zero value and share one unknown weight from a widely separated dictionary. For short lists of probes from that dictionary we determine the exact number of fresh copies needed for identification with adaptive or fixed probes.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "softmax attention",
+    "streaming algorithms",
+    "minimax estimation",
+    "parallel search",
+    "normalization"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}
