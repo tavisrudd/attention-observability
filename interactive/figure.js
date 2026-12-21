@@ -92,7 +92,7 @@ function createPlateControls($, element) {
     svg.setAttribute('viewBox','0 0 464 334');
     svg.setAttribute('role','img');
     svg.setAttribute('class','drawing');
-    svg.style.width='100%';
+    svg.style.width='min(100%, 464px)';
     svg.style.fontSize='var(--svg)';
     $('model').replaceChildren(svg);
     controls = settings.map(([,name,,max],i) => {
