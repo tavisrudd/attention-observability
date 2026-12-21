@@ -1,16 +1,16 @@
 {
-  "context": "How much weight lies behind a weighted average? Opposite probes cancel the old numerator. The [old values](result:thm:history-energy) still determine how accurately the answers reveal the total weight.",
+  "context": "Imagine that every record has value zero. The average tells you nothing about the total weight. Now append a record with value one. Its share of the weight is exactly the new average. How small a share can you detect when the answers are noisy and the [old values](result:thm:history-energy) can vary?",
   "figure": {
     "title": "When does a longer probe stop helping?",
-    "text": "At a value norm bound of 16 and radius parameter ln 8, the concentration factor takes over at 1024 appends. Compare the three factors before and after that point. They determine the error up to constants and saturation."
+    "text": "Follow the highest of the three curves. At the initial settings, move Appends per copy from 64 to 256, then to 1024. The largest factor falls from 16 to 4 to 2. Double the count once more. Why does the factor stay at 2?"
   },
   "results": [
     ["thm:history-energy","Old values can turn a square-root error cost into a linear one, even with unlimited fresh copies."],
     ["thm:fresh-lists","For 16 widely separated weights and three probes per copy in the example, adaptive tests need two copies. Fixed tests need five."]
   ],
   "matters": [
-    "Even a suffix as long as the prefix may leave a large error if a few old keys dominate.",
-    "A fresh copy lets the observer choose the next boundaries after seeing which levels remain possible."
+    "If a few old keys carry most of the weight, even doubling the length of the sequence can leave a large error. The flat line below shows where longer probes stop buying accuracy.",
+    "A fresh copy gives you a different advantage. You can use the first answers to decide which possible weights to distinguish next."
   ],
   "related": [{"paper":"editable-softmax-attention","relation":"How many bits preserve future answers when records can be deleted? Here the observer sees only answers after appends."}]
 }
