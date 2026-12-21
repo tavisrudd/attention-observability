@@ -1,5 +1,7 @@
 # The Information Revealed by Future Attention Queries
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25503335-blue.svg)](https://doi.org/10.5281/zenodo.25503335) · Originally published 2026-12-21 ([10.5281/zenodo.25503336](https://doi.org/10.5281/zenodo.25503336))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/attention-observability/main.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
