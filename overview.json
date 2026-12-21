@@ -5,14 +5,12 @@
     "text": "At a value norm bound of 16 and radius parameter ln 8, the concentration factor takes over at 1024 appends. Compare the three factors before and after that point. They determine the error up to constants and saturation."
   },
   "results": [
-    ["thm:history-energy","The worst relative error for bounded probes and arbitrarily many fresh copies."],
-    ["lem:upper","Choose the weight before increasing the number of probes."],
-    ["lem:lower","Two prefixes admit the same replies even away from the target query."],
-    ["thm:fresh-lists","Exact copy counts for short lists and widely separated weights at one query."]
+    ["thm:history-energy","Old values can turn a square-root error cost into a linear one, even with unlimited fresh copies."],
+    ["thm:fresh-lists","For 16 widely separated weights and three probes per copy in the example, adaptive tests need two copies. Fixed tests need five."]
   ],
   "matters": [
     "Even a suffix as long as the prefix may leave a large error if a few old keys dominate.",
-    "For 16 widely separated levels and three tests per copy in the example, choosing the next tests after seeing the answers cuts the cost from five copies to two."
+    "A fresh copy lets the observer choose the next boundaries after seeing which levels remain possible."
   ],
   "related": [{"paper":"editable-softmax-attention","relation":"How many bits preserve future answers when records can be deleted? Here the observer sees only answers after appends."}]
 }
