@@ -121,20 +121,45 @@ values and the lower bound already allows the smaller tolerance
 in~\eqref{eq:noise}.
 
 \paragraph{Related work.}
-At $s=2$, \eqref{eq:noise} uses the scalar form of the product
-in Chen et al.~\cite[Definition 2.2]{Chen}. We require a tolerance
-on every reply. A probability guarantee for one stream would need
-separate justification across adaptive copies.
-He and Yu~\cite[Theorem 5]{HeYu} recover mass from opposite suffix
-values and optimize the attainable suffix mass using known bounds.
-Agrawal~\cite[Lemma 1]{Agrawal} repeats a maximizing key to read a
-mass against a public scale with zero old values. Without such a
-scale, a probe chosen in advance may take nearly all the weight,
-making inversion unstable.
-Li~\cite[Theorem 4.3]{Li} uses dyadic repetitions to control the
-discrepancy of two histories on longer continuations. Here we must
-find a usable scale for one unknown mass and account for the error
-allowed by both the history and the probes.
+Softmax attention was introduced as the core mechanism of the
+Transformer architecture by Vaswani et al.~\cite{Vaswani}. Because
+autoregressive decoding maintains a key--value (KV) cache whose memory
+grows with context length, long-context systems often compress or evict
+past entries---for example, retaining heavy-hitter tokens in
+H2O~\cite{Zhang} or preserving initial attention-sink tokens alongside a
+sliding window in StreamingLLM~\cite{Xiao}. On the complexity side,
+Alman and Song~\cite{AlmanSong} established fine-grained barriers
+showing that subquadratic attention computation requires bounded entry
+magnitudes.
+
+Closer to our setting, recent work studies what future queries can
+extract from an approximate streaming attention oracle. At $s=2$,
+\eqref{eq:noise} uses the scalar form of the product in Chen et
+al.~\cite[Definition 2.2]{Chen}. We require a tolerance on every reply;
+a probability guarantee for one stream would need separate justification
+across adaptive copies. He and Yu~\cite[Theorem 5]{HeYu} recover mass
+from opposite suffix values and optimize the attainable suffix mass
+using known bounds. Agrawal~\cite[Lemma 1]{Agrawal} repeats a maximizing
+key to read a mass against a public scale with zero old values; without
+such a scale, a probe chosen in advance may take nearly all the weight,
+making inversion unstable. Li~\cite[Theorem 4.3]{Li} uses dyadic
+repetitions to control the discrepancy of two histories on longer
+continuations. Here we must find a usable scale for one unknown mass and
+account for the error allowed by both the history and the probes.
+
+Our lower bounds in Section~\ref{sec:lower} follow the classical
+two-point indistinguishability method of Le Cam~\cite{LeCam}, as
+developed for minimax estimation by Yu~\cite{Yu} and
+Tsybakov~\cite{Tsybakov}: rather than bounding statistical divergence
+between noisy distributions, we construct pairs of prefixes whose exact
+answers stay within the deterministic tolerance~\eqref{eq:noise} on
+every legal continuation. In Section~\ref{sec:lists}, separating
+adaptive from fixed probes across fresh copies parallels the classical
+contrast between adaptive and non-adaptive query complexity in parallel
+ordered search~\cite{Snir} and combinatorial group testing, originating
+with Dorfman~\cite{Dorfman} and surveyed from combinatorial and
+information-theoretic viewpoints by Du and Hwang~\cite{DuHwang} and
+Aldridge, Johnson, and Scarlett~\cite{AldridgeJohnsonScarlett}.
 
 \ReaderFigure{Dilution, probe cost and concentration successively determine the largest factor as the horizon grows.}
 \begin{figure}[t]
@@ -407,12 +432,32 @@ probe can be distinguished from a lighter one.
 \bibitem{Agrawal} A. Agrawal.
 Space Bounds for Streaming Softmax Attention.
 Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.25107898}{doi:10.5281/zenodo.25107898}.
+\bibitem{AldridgeJohnsonScarlett} M. Aldridge, O. Johnson and J. Scarlett.
+Group Testing: An Information Theory Perspective.
+\emph{Foundations and Trends in Communications and Information Theory} \textbf{15} (2019), 196--392.
+\href{https://doi.org/10.1561/0100000099}{doi:10.1561/0100000099}.
+\bibitem{AlmanSong} J. Alman and Z. Song.
+Fast Attention Requires Bounded Entries.
+\emph{Advances in Neural Information Processing Systems} \textbf{36} (2023), 63117--63135.
+\href{https://arxiv.org/abs/2302.13214}{arXiv:2302.13214}.
 \bibitem{Chen} J. Y. Chen, Y. Feng, P. Indyk, M. Kapralov, E. Kochetkova and B. Prokhorov.
-Towards Tight Bounds for Streaming Attention.
+Towards Tight Bounds for Streaming Attention (2026).
 \href{https://arxiv.org/abs/2606.07205v1}{arXiv:2606.07205v1}.
+\bibitem{Dorfman} R. Dorfman.
+The Detection of Defective Members of Large Populations.
+\emph{The Annals of Mathematical Statistics} \textbf{14} (1943), 436--440.
+\href{https://doi.org/10.1214/aoms/1177731363}{doi:10.1214/aoms/1177731363}.
+\bibitem{DuHwang} D.-Z. Du and F. K. Hwang.
+\emph{Combinatorial Group Testing and Its Applications}, 2nd ed.
+World Scientific, 2000.
+\href{https://doi.org/10.1142/4252}{doi:10.1142/4252}.
 \bibitem{HeYu} J. He and D. Yu.
-Finite-Horizon Observability and Streaming Complexity of Softmax Attention.
+Finite-Horizon Observability and Streaming Complexity of Softmax Attention (2026).
 \href{https://arxiv.org/abs/2612.10650v1}{arXiv:2612.10650v1}.
+\bibitem{LeCam} L. Le Cam.
+Convergence of Estimates Under Dimensionality Restrictions.
+\emph{The Annals of Statistics} \textbf{1} (1973), 38--53.
+\href{https://doi.org/10.1214/aos/1193342380}{doi:10.1214/aos/1193342380}.
 \bibitem{Li} C. Li.
 How Far Must You Test a KV Cache? Sharp Continuation Bounds for Attention.
 Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24693580}{doi:10.5281/zenodo.24693580}.
@@ -420,5 +465,24 @@ Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24693580}{doi:10.5281/zenodo.
 On Parallel Searching.
 \emph{SIAM Journal on Computing} \textbf{14} (1985), 688--708.
 \href{https://doi.org/10.1137/0214051}{doi:10.1137/0214051}.
+\bibitem{Tsybakov} A. B. Tsybakov.
+\emph{Introduction to Nonparametric Estimation}.
+Springer Series in Statistics, Springer, New York, 2009.
+\href{https://doi.org/10.1007/978-0-387-79052-7}{doi:10.1007/978-0-387-79052-7}.
+\bibitem{Vaswani} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, \L{}. Kaiser and I. Polosukhin.
+Attention Is All You Need.
+\emph{Advances in Neural Information Processing Systems} \textbf{30} (2017), 5998--6008.
+\bibitem{Xiao} G. Xiao, Y. Tian, B. Chen, S. Han and M. Lewis.
+Efficient Streaming Language Models with Attention Sinks.
+\emph{International Conference on Learning Representations} (2024).
+\href{https://arxiv.org/abs/2309.17453}{arXiv:2309.17453}.
+\bibitem{Yu} B. Yu.
+Assouad, Fano, and Le Cam.
+In \emph{Festschrift for Lucien Le Cam: Research Papers in Probability and Statistics},
+Springer, New York, 1997, pp.~423--435.
+\href{https://doi.org/10.1007/978-1-4612-1880-7_29}{doi:10.1007/978-1-4612-1880-7\_29}.
+\bibitem{Zhang} Z. Zhang, Y. Sheng, T. Zhou, T. Chen, L. Zheng, R. Cai, Z. Song, Y. Tian, C. R\'e, C. Barrett, Z. Wang and B. Chen.
+H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models.
+\emph{Advances in Neural Information Processing Systems} \textbf{36} (2023), 34661--34710.
 \end{thebibliography}
 \end{document}
