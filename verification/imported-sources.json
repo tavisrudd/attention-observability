@@ -5,7 +5,6 @@
       "citation": "Chen",
       "version": "arXiv:2606.07205v1",
       "sha256": "0636b951a3f9c660f6ba7cc6926bfbfea69aad4682486682ef5707fa20d76c3d",
-      "read_depth": "Partial. Definition 2.2 and surrounding problem statement.",
       "pinpoint": "Definition 2.2",
       "used": "The error scale for scalar values at s = 2 comes from the streaming attention model.",
       "conventions": [
@@ -30,7 +29,6 @@
       "citation": "HeYu",
       "version": "arXiv:2612.10650v1",
       "sha256": "16acc4233c2e7734c3a8a847b7bf66169a5ff521654bbcb361a9e59a7e91528c",
-      "read_depth": "Partial. Section IV-B, Theorem 5 and its proof.",
       "pinpoint": "Theorem 5, proof of (8)",
       "used": "Subtract two signed responses to isolate the suffix fraction and invert the fraction for historical mass.",
       "conventions": [
@@ -55,7 +53,6 @@
       "citation": "Agrawal",
       "version": "10.5281/zenodo.25107898, v1",
       "sha256": "4118afb7712c58780a259cc231c86dabc25eb3caec169cbe46ef8364ff80ca41",
-      "read_depth": "Partial. Lemma 1 and its proof.",
       "pinpoint": "Lemma 1, continuation and inversion step",
       "used": "Use repeated keys to control the largest normalized weight in an experiment that reads the suffix fraction.",
       "conventions": [
@@ -80,7 +77,6 @@
       "citation": "Snir",
       "version": "SIAM Journal on Computing 14 (1985), 688–708, doi:10.1137/0214051",
       "sha256": "aa72bebc7a51f02e9ee887b3b11a51de138165d1304a66e903016e593e6b9637",
-      "read_depth": "Partial. Section 2, range search definition and the comparison arguments for Theorems 2.1 and 2.2.",
       "pinpoint": "Section 2, Theorems 2.1 and 2.2, pp. 690–691",
       "used": "Use the balanced subdivision of ordered possibilities and identify the comparison counts after reducing fresh lists to ordered tests.",
       "conventions": [

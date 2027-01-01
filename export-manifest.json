@@ -1,5 +1,5 @@
 {
-  "content_sha256": "b1c201933e6cd613c564584090f897b2d09352f079a3fe93335839aea658cf19",
+  "content_sha256": "5c9808725c4c0f8da24069b891643e9f0660ed664c8c09f525730c3d23f59ad6",
   "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "37059f81fb9982927fee9dfa3fee902f447b46e289463f1d22c16a3de3c84056",
+      "sha256": "9ada037babb5f5793610ee711c00a7d7bbe636203318c90508a709e70d5e6087",
       "source_blob": null
     },
     {
@@ -227,13 +227,13 @@
       "source_blob": "379b8ae941ce702e3e017d3cc9e77598fe7c42ef"
     },
     {
-      "bytes": 6103,
+      "bytes": 5773,
       "mode": "100644",
       "path": "verification/imported-sources.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "5aa7fa12107bdc356dee261a3f63e6026e89cd87a6b3b1f190bb518c739432fa",
-      "source_blob": "99924f4427ac1e6ef885bc9354bc5328ea4c3fd5"
+      "sha256": "594c0eaf0fe6101eb7ce9e11ddd08dd7b0afce4b6de7f274789e0a8f1b5cb065",
+      "source_blob": "aff60d74acbe6c9246a740b6f51da6fca96eeeb0"
     }
   ],
   "github": "tavisrudd/attention-observability",
